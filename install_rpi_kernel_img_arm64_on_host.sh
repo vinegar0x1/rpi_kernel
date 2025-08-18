@@ -14,7 +14,9 @@ cd linux
 
 #make O=$OUTPUT modules_install
 # /media/chris/rootfs
-sudo env PATH=$PATH make -j10 O=$OUTPUT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=$ROOTFS modules_install
+# sudo env PATH=$PATH make -j10 O=$OUTPUT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=$ROOTFS modules_install
+# gcc-12
+sudo env PATH=$PATH make -j10 O=$OUTPUT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CC=aarch64-linux-gnu-gcc-12 INSTALL_MOD_PATH=$ROOTFS modules_install
 
 # /media/chris/bootfs
 #cp $BOOTFS/$KERNEL.img $BOOTFS/$KERNEL-backup.img
