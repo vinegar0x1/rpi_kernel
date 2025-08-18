@@ -6,6 +6,7 @@ echo "$OUTPUT"
 
 KERNEL=kernel8
 DATE_TIME=`date "+%Y%m%d_%H%M%S"`
+# need to set your path
 BOOTFS=/media/chris/bootfs
 ROOTFS=/media/chris/rootfs
 
@@ -17,6 +18,7 @@ sudo env PATH=$PATH make -j10 O=$OUTPUT ARCH=arm64 CROSS_COMPILE=aarch64-linux-g
 
 # /media/chris/bootfs
 #cp $BOOTFS/$KERNEL.img $BOOTFS/$KERNEL-backup.img
+# backup the current img file
 cp $BOOTFS/$KERNEL.img $BOOTFS/$KERNEL-$DATE_TIME.img
 cp $OUTPUT/arch/arm64/boot/Image $BOOTFS/$KERNEL.img
 
